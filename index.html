@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="PACG-HOI: Physically Plausible Human-Object Interaction Generation via Attribute Classifier Guidance. CVPR 2026 Workshop PhysHuman (Oral).">
+  <meta name="keywords" content="Human-Object Interaction, HOI Generation, Diffusion Model, Physical Attributes, Classifier Guidance, CVPR 2026">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PACG-HOI: Physically Plausible HOI Generation via Attribute Classifier Guidance</title>
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PACG-HOI: Physically Plausible HOI Generation via Attribute Classifier Guidance">
+  <meta property="og:description" content="A plug-and-play framework that injects physical-attribute (mass) awareness into pre-trained HOI diffusion models. CVPR 2026 Workshop PhysHuman (Oral).">
+  <meta property="og:image" content="./static/images/teaser.png?v=108">
+  <meta property="og:url" content="https://k3ngo314.github.io/pacg-hoi/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PACG-HOI: Physically Plausible HOI Generation via Attribute Classifier Guidance">
+  <meta name="twitter:description" content="Injecting physical-attribute (mass) awareness into pre-trained HOI diffusion models. CVPR 2026 Workshop PhysHuman (Oral).">
+  <meta name="twitter:image" content="./static/images/teaser.png?v=108">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="./static/css/index.css?v=124">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            <span class="method-name">PACG-HOI</span>:<br>
+            <span class="accent-green">Physically</span> Plausible Human-Object Interaction Generation<br>
+            via <span class="accent-green">Attribute Classifier Guidance</span>
+          </h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://k3ngo314.github.io/" target="_blank" rel="noopener noreferrer">Kengo Ikeuchi</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="https://tkhkaeio.github.io/" target="_blank" rel="noopener noreferrer">Takehiko Ohkawa</a><sup>1,2</sup>,</span>
+            <span class="author-block">
+              <a href="https://sites.google.com/view/risashinoda/home" target="_blank" rel="noopener noreferrer">Risa Shinoda</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://sites.google.com/ut-vision.org/ysato/" target="_blank" rel="noopener noreferrer">Yoichi Sato</a><sup>1</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>The University of Tokyo</span>
+            <span class="author-block"><sup>2</sup>AI Robot Association (AIRoA)</span>
+          </div>
+
+          <div class="venue-badge">
+            <span class="venue-text">CVPR 2026 Workshop <strong>PhysHuman</strong></span>
+            <span class="oral-badge">Oral</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="./static/pdfs/PACG-HOI.pdf" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <span class="external-link button is-normal is-rounded is-dark is-unavailable" aria-disabled="true">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                  <span class="tbd-tag">TBD</span>
+                </span>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <span class="external-link button is-normal is-rounded is-dark is-unavailable" aria-disabled="true">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  <span class="tbd-tag">TBD</span>
+                </span>
+              </span>
+              <!-- Dataset Link. -->
+              <span class="link-block">
+                <span class="external-link button is-normal is-rounded is-dark is-unavailable" aria-disabled="true">
+                  <span class="icon">
+                      <i class="far fa-images"></i>
+                  </span>
+                  <span>Data</span>
+                  <span class="tbd-tag">TBD</span>
+                </span>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="teaser-eyebrow">Overview</div>
+      <div id="overview-viewer" class="teaser-viewer">
+        <noscript><img src="./static/images/teaser.png?v=108" alt="PACG-HOI teaser" class="teaser-image"></noscript>
+      </div>
+      <h2 class="subtitle has-text-centered">
+        <span class="dnote">PACG-HOI</span> injects <span class="accent-green">physical attribute awareness</span> into pre-trained HOI diffusion models.
+        With identical object shape, lighter objects yield upright postures; heavier objects induce a lowered center of gravity and forward lean.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Human motion during daily interactions is inherently shaped by physical attributes such as <em>mass</em>, <em>friction</em>, and <em>fragility</em>.
+            While the field of human motion modeling has advanced with recent motion diffusion models, particularly in human-object interactions, these models rely solely on surface-level geometry and often fail to account for underlying physical responses.
+            Critically, variations in mass lead to a wide range of dynamic behaviors, a factor that remains underexplored in existing studies.
+          </p>
+          <p>
+            To address this, we propose <strong>Attribute Classifier Guidance (ACG)</strong>, a plug-and-play framework that adapts large pre-trained motion diffusion models for physical-attribute-aware synthesis.
+            Specifically, our approach steers the diffusion sampling process using the gradients of a lightweight, attribute-specific classifier.
+            We validate our framework on <strong>object mass</strong> by analyzing mass-sensitive kinematics on existing datasets, using <span class="accent-green">pelvis height</span> to reflect center-of-mass shifts and <span class="accent-red">spine lean angle</span> to measure postural counterbalancing.
+            Our experiments demonstrate that our approach improves physical realism &mdash; consistently aligning posture with the target mass under light and medium loads, with heavy loads remaining an open challenge &mdash; while maintaining competitive overall generation quality.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<section class="section section-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">Method</h2>
+        <p class="section-subtitle">
+          Steering frozen HOI diffusion models with a lightweight mass classifier.
+        </p>
+      </div>
+    </div>
+
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h3 class="title is-5">Mass Classifier Guidance</h3>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <figure class="method-figure">
+          <img class="method-img" src="./static/images/denoise_pipeline.png?v=108" alt="Method overview: mass classifier guidance applied to a frozen HOI diffusion model" loading="lazy">
+          <figcaption>
+            At each denoising step \(t\), the frozen CHOIS [Li+, ECCV'24] predicts a clean motion \(\hat{\mathbf{x}}_0\) from the noisy state \(\mathbf{x}_t\) and condition \(C = \{c, g, w\}\).
+            Here the condition bundles the three inputs CHOIS is driven by: a <strong>text prompt</strong> \(c\) describing the action,
+            the <strong>object geometry</strong> \(g\) (the interacted object's shape), and sparse <strong>object waypoints</strong> \(w\) that anchor its trajectory.
+            A lightweight mass classifier evaluates \(\hat{\mathbf{x}}_0\) and produces a gradient that steers sampling toward the desired physical state.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h3 class="title is-5">Mass Classifier Architecture</h3>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <figure class="method-figure">
+          <img class="method-img" src="./static/images/mass_classifier.png?v=108" alt="Classifier architecture: Transformer encoder over pose and object kinematics features" loading="lazy">
+          <figcaption>Our classifier takes the predicted clean motion \(\hat{\mathbf{x}}_0\) and extracts <strong>human pose features</strong> (SMPL-X joint rotations in 6D format) and <strong>object kinematics</strong> (relative position, velocity, acceleration).
+          After linear projection and concatenation with a <code>[CLS]</code> token, a Transformer encoder models global temporal dynamics, and an MLP predicts \(\log p_\phi(y \mid \hat{\mathbf{x}}_0)\).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="equation-block">
+          <div class="equation-label">Classifier-guided score:</div>
+          <div class="equation">
+            \[ \nabla_{\mathbf{x}_t} \log p(\mathbf{x}_t \mid y, C) = \nabla_{\mathbf{x}_t} \log p(\mathbf{x}_t \mid C) + \textcolor{#27ae60}{s \cdot \nabla_{\mathbf{x}_t} \log p_\phi(y \mid \hat{\mathbf{x}}_0)} \]
+          </div>
+          <p class="equation-note">
+            The base model remains <strong>frozen</strong>. Mass-awareness is injected purely through the classifier gradient,
+            making the method <em>plug-and-play</em> across attributes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">Quantitative Results</h2>
+        <p class="section-subtitle">
+          Improvements in mass fidelity, overall realism, and kinematic alignment.
+        </p>
+      </div>
+    </div>
+
+    <!-- Table 1 -->
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h3 class="title is-5 has-text-centered">Generation Quality & Mass Fidelity</h3>
+        <div class="table-container">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th rowspan="2">Dataset</th>
+                <th rowspan="2">Method</th>
+                <th>FID ↓</th>
+                <th>MC Acc ↑</th>
+                <th>P<sub>hand</sub> ↓</th>
+                <th>FS ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-start"><td class="label dataset"><strong>PA-HOI</strong></td><td class="label">Pre-trained</td><td class="num">31.83</td><td class="num">0.59</td><td class="num"><strong>0.11</strong></td><td class="num">0.43</td></tr>
+              <tr><td class="label dataset"></td><td class="label">Fine-tuned (Baseline)</td><td class="num">9.30</td><td class="num">0.69</td><td class="num">0.29</td><td class="num"><strong>0.19</strong></td></tr>
+              <tr class="ours-row"><td class="label dataset"></td><td class="label"><strong>Fine-tuned + ACG (Ours)</strong></td><td class="num"><strong>5.53</strong></td><td class="num"><strong>0.76</strong></td><td class="num">0.42</td><td class="num">0.23</td></tr>
+              <tr class="group-start"><td class="label dataset"><strong>FORCE</strong></td><td class="label">Pre-trained</td><td class="num">10.93</td><td class="num">0.38</td><td class="num">1.66</td><td class="num">0.40</td></tr>
+              <tr><td class="label dataset"></td><td class="label">Fine-tuned (Baseline)</td><td class="num">3.49</td><td class="num">0.61</td><td class="num"><strong>1.53</strong></td><td class="num"><strong>0.38</strong></td></tr>
+              <tr class="ours-row"><td class="label dataset"></td><td class="label"><strong>Fine-tuned + ACG (Ours)</strong></td><td class="num"><strong>3.46</strong></td><td class="num"><strong>0.86</strong></td><td class="num">1.55</td><td class="num">0.39</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">
+          Our guidance improves mass fidelity (MC Acc) and overall realism (FID), with only a minor trade-off in local geometric constraints.
+        </p>
+        <dl class="metric-legend">
+          <div><dt>FID</dt><dd>distribution-level realism of the generated motion <span class="ml-dir">(lower is better)</span></dd></div>
+          <div><dt>MC Acc</dt><dd>mass-classifier accuracy &mdash; how reliably the intended mass is readable from the motion <span class="ml-dir">(higher is better)</span></dd></div>
+          <div><dt>P<sub>hand</sub></dt><dd>hand&ndash;object penetration <span class="ml-dir">(lower is better)</span></dd></div>
+          <div><dt>FS</dt><dd>foot-skating / foot sliding <span class="ml-dir">(lower is better)</span></dd></div>
+        </dl>
+        <p class="metric-note">See the paper for full metric definitions and protocols.</p>
+      </div>
+    </div>
+
+    <!-- Table 2 -->
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h3 class="title is-5 has-text-centered" style="margin-top: 3rem;">Kinematic Alignment to Ground Truth</h3>
+        <div class="table-container">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th rowspan="2">Dataset</th>
+                <th rowspan="2">Method</th>
+                <th colspan="3">Δ Pelvis Height [cm] → 0</th>
+                <th colspan="3">Δ Spine Lean Angle [°] → 0</th>
+              </tr>
+              <tr>
+                <th>Light</th><th>Medium</th><th>Heavy</th>
+                <th>Light</th><th>Medium</th><th>Heavy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-start"><td class="label dataset"><strong>PA-HOI</strong></td><td class="label">Fine-tuned (Baseline)</td><td class="num">−0.63</td><td class="num">−1.81</td><td class="num"><strong>−0.91</strong></td><td class="num">+4.85</td><td class="num">+5.69</td><td class="num"><strong>+0.52</strong></td></tr>
+              <tr class="ours-row"><td class="label dataset"></td><td class="label"><strong>Fine-tuned + ACG (Ours)</strong></td><td class="num"><strong>−0.10</strong></td><td class="num"><strong>−1.01</strong></td><td class="num">−1.00</td><td class="num"><strong>+3.96</strong></td><td class="num"><strong>+3.74</strong></td><td class="num">+0.69</td></tr>
+              <tr class="group-start"><td class="label dataset"><strong>FORCE</strong></td><td class="label">Fine-tuned (Baseline)</td><td class="num">−2.58</td><td class="num">−2.45</td><td class="num"><strong>−8.62</strong></td><td class="num">+9.76</td><td class="num">+5.34</td><td class="num"><strong>+10.06</strong></td></tr>
+              <tr class="ours-row"><td class="label dataset"></td><td class="label"><strong>Fine-tuned + ACG (Ours)</strong></td><td class="num"><strong>−2.24</strong></td><td class="num"><strong>−2.08</strong></td><td class="num">−8.71</td><td class="num"><strong>+6.68</strong></td><td class="num"><strong>+4.76</strong></td><td class="num">+10.30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">
+          Signed error Δ = Pred − GT; values closer to 0 are better. Compared only between models that produce plausible motion &mdash; the <em>Pre-trained</em> model is excluded here, as its motion is degenerate (see its FID above) and posture-level errors are not meaningful. Across both datasets, <strong>Ours improves both metrics consistently under Light and Medium loads</strong> (8/8 cells), while <strong>Heavy</strong> remains the open case (baseline closer in all 4 cells), where heavy samples are scarce and posture variance is large.
+          <br>
+          <span class="caption-note"><em>Note:</em> these numbers are revised from the camera-ready version. There, kinematics were measured over the first 120 frames of each sequence (matching the window used for CHOIS's generation-quality evaluation); here we re-evaluate over the full sequences, which capture the carry and placement phases where mass-dependent posture changes are most pronounced.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">Qualitative Results</h2>
+        <p class="section-subtitle">
+          <span class="legend-baseline">Baseline</span> vs. <span class="legend-ours">Ours</span>, with <span class="legend-gt">Ground Truth</span> shown alongside as reference.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="title is-5 has-text-centered">Synchronized Comparison</h3>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div id="comparison-viewer" class="teaser-viewer">
+          <noscript><img class="method-img" src="./static/images/qualitative_results.png?v=108" alt="Qualitative comparison of Baseline vs. Ours vs. Ground Truth"></noscript>
+        </div>
+        <p class="teaser-caption">An interactive, frame-synced comparison across methods and load levels &mdash; switch sequence and dataset with the controls.</p>
+      </div>
+    </div>
+
+    <h3 class="title is-5 has-text-centered">Per-frame Kinematic Analysis</h3>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <figure class="method-figure">
+          <img class="method-img" src="./static/images/kinematic_alignment.png?v=101" alt="Kinematic alignment with ground truth" loading="lazy">
+          <figcaption>Kinematic alignment: our guidance tracks ground-truth kinematics more closely than the baseline.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">BibTeX</h2>
+      </div>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <pre class="bibtex-block" style="background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.6; text-align: left; font-family: 'JetBrains Mono', monospace; color: var(--ink);"><code>@misc{ikeuchi2026pacghoi,
+  title  = {Physically Plausible Human-Object Interaction Generation via Attribute Classifier Guidance},
+  author = {Ikeuchi, Kengo and Ohkawa, Takehiko and Shinoda, Risa and Sato, Yoichi},
+  year   = {2026},
+  note   = {CVPR Workshop on Physically Grounded Human Perception and Modeling (PhysHuman)}
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p class="acknowledgement">
+            This work was supported by JSPS KAKENHI Grant Number JP24K02956 and JST ASPIRE Grant Number JPMJAP2303.
+          </p>
+          <p class="dataset-credit">
+            Ground-truth motions are from the
+            <a href="https://rayzuo123.github.io/pa-hoi-dataset/" target="_blank" rel="noopener noreferrer">PA-HOI</a> [Wang+, ACMMM'25] and
+            <a href="https://virtualhumans.mpi-inf.mpg.de/force/" target="_blank" rel="noopener noreferrer">FORCE</a> [Zhang+, 3DV'25] datasets;
+            our base generator is
+            <a href="https://lijiaman.github.io/projects/chois/" target="_blank" rel="noopener noreferrer">CHOIS</a> [Li+, ECCV'24].
+            Please cite these works if you use the corresponding data or model.
+          </p>
+          <p class="template-credit">
+            Website template borrowed from <a href="https://nerfies.github.io/" target="_blank" rel="noopener noreferrer">Nerfies</a> via
+            <a href="https://sirui-xu.github.io/InterMimic/" target="_blank" rel="noopener noreferrer">InterMimic</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="viewer-core.jsx?v=108"></script>
+<script type="text/babel" src="viewer-embed.jsx?v=107"></script>
+<script type="text/babel" src="viewer-overview.jsx?v=111"></script>
+<script type="text/babel">
+  (function () {
+    var targets = [
+      { id: 'comparison-viewer', fn: 'mountTeaserViewer',  done: false },
+      { id: 'overview-viewer',   fn: 'mountOverviewViewer', done: false },
+    ];
+    (function go() {
+      var pending = false;
+      targets.forEach(function (t) {
+        if (t.done) return;
+        var el = document.getElementById(t.id), fn = window[t.fn];
+        if (el && fn) { fn(el); t.done = true; } else { pending = true; }
+      });
+      if (pending) setTimeout(go, 60);
+    })();
+  })();
+</script>
+
+<!-- KaTeX: renders inline \(...\) and display \[...\] / $$...$$ math -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '\\[', right: '\\]', display: true },
+      { left: '\\(', right: '\\)', display: false }
+    ],
+    throwOnError: false
+  });"></script>
+
+</body>
+</html>

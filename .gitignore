@@ -1,0 +1,21 @@
+# Non-page files (not part of the published GitHub Pages site)
+
+# Agent / tooling
+.claude/
+CLAUDE.md
+
+# Internal docs & working notes
+docs/
+
+# Dev screenshots / captures
+screenshots/
+
+# Design exploration & reference implementations (not loaded by index.html)
+design-canvas.jsx
+viewer-variants.jsx
+
+# OS / editor junk
+.DS_Store
+*.swp
+*~
+.vscode/
