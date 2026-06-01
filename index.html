@@ -11,12 +11,12 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="PACG-HOI: Physically Plausible HOI Generation via Attribute Classifier Guidance">
   <meta property="og:description" content="A plug-and-play framework that injects physical-attribute (mass) awareness into pre-trained HOI diffusion models. CVPR 2026 Workshop PhysHuman (Oral).">
-  <meta property="og:image" content="./static/images/teaser.png?v=108">
+  <meta property="og:image" content="./static/images/teaser.png?v=109">
   <meta property="og:url" content="https://k3ngo314.github.io/pacg-hoi/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PACG-HOI: Physically Plausible HOI Generation via Attribute Classifier Guidance">
   <meta name="twitter:description" content="Injecting physical-attribute (mass) awareness into pre-trained HOI diffusion models. CVPR 2026 Workshop PhysHuman (Oral).">
-  <meta name="twitter:image" content="./static/images/teaser.png?v=108">
+  <meta name="twitter:image" content="./static/images/teaser.png?v=109">
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -122,7 +122,7 @@
     <div class="hero-body">
       <div class="teaser-eyebrow">Overview</div>
       <div id="overview-viewer" class="teaser-viewer">
-        <noscript><img src="./static/images/teaser.png?v=108" alt="PACG-HOI teaser" class="teaser-image"></noscript>
+        <noscript><img src="./static/images/teaser.png?v=109" alt="PACG-HOI teaser" class="teaser-image"></noscript>
       </div>
       <h2 class="subtitle has-text-centered">
         <span class="dnote">PACG-HOI</span> injects <span class="accent-green">physical attribute awareness</span> into pre-trained HOI diffusion models.
@@ -179,7 +179,7 @@
     <div class="columns is-centered">
       <div class="column is-full">
         <figure class="method-figure">
-          <img class="method-img" src="./static/images/denoise_pipeline.png?v=108" alt="Method overview: mass classifier guidance applied to a frozen HOI diffusion model" loading="lazy">
+          <img class="method-img" src="./static/images/denoise_pipeline.png?v=109" alt="Method overview: mass classifier guidance applied to a frozen HOI diffusion model" loading="lazy">
           <figcaption>
             At each denoising step, the frozen CHOIS [Li+, ECCV'24] predicts a clean motion &mdash; the estimate \(\hat{\mathbf{X}}_0\) &mdash; from the current noisy state \(\mathbf{X}_t\), conditioned on the three inputs CHOIS is driven by: a <strong>text prompt</strong> describing the action,
             the <strong>object geometry</strong> (the interacted object's shape), and sparse <strong>object waypoints</strong> that anchor its trajectory.
@@ -198,7 +198,7 @@
     <div class="columns is-centered">
       <div class="column is-four-fifths">
         <figure class="method-figure">
-          <img class="method-img" src="./static/images/mass_classifier.png?v=108" alt="Classifier architecture: Transformer encoder over pose and object kinematics features" loading="lazy">
+          <img class="method-img" src="./static/images/mass_classifier.png?v=109" alt="Classifier architecture: Transformer encoder over pose and object kinematics features" loading="lazy">
           <figcaption>Our classifier takes the predicted clean motion and extracts <strong>human pose features</strong> (SMPL-X joint rotations in 6D format) and <strong>object kinematics</strong> (relative position, velocity, acceleration).
           After linear projection and concatenation with a <code>[CLS]</code> token, a Transformer encoder models global temporal dynamics, and an MLP predicts the log-likelihood of the target mass class.</figcaption>
         </figure>
@@ -329,7 +329,7 @@
     <div class="columns is-centered">
       <div class="column is-four-fifths">
         <div id="comparison-viewer" class="teaser-viewer">
-          <noscript><img class="method-img" src="./static/images/qualitative_results.png?v=108" alt="Qualitative comparison of Baseline vs. Ours vs. Ground Truth"></noscript>
+          <noscript><img class="method-img" src="./static/images/qualitative_results.png?v=109" alt="Qualitative comparison of Baseline vs. Ours vs. Ground Truth"></noscript>
         </div>
         <p class="teaser-caption">An interactive, frame-synced comparison across methods and load levels &mdash; switch sequence and dataset with the controls.</p>
       </div>
@@ -339,7 +339,7 @@
     <div class="columns is-centered">
       <div class="column is-four-fifths">
         <figure class="method-figure">
-          <img class="method-img" src="./static/images/kinematic_alignment.png?v=101" alt="Kinematic alignment with ground truth" loading="lazy">
+          <img class="method-img" src="./static/images/kinematic_alignment.png?v=109" alt="Kinematic alignment with ground truth" loading="lazy">
           <figcaption>Kinematic alignment: our guidance tracks ground-truth kinematics more closely than the baseline.</figcaption>
         </figure>
       </div>
