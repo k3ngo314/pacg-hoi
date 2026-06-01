@@ -10,7 +10,20 @@
     stripeA: '#eef1f4', stripeB: '#e8ecf0', panelShadow: '0 6px 20px rgba(15,30,50,.06)',
     font: "'Noto Sans',sans-serif", serif: "'Castoro',serif",
   };
-  const loadColor = { Light: '#2ea866', Medium: '#c8901f', Heavy: '#d6483b' };
+  // Brand accent (themeable) drives the viewer's *UI chrome* only — play button,
+  // active chips, sync dot. Method colors (Ours green / Baseline red) stay fixed.
+  function brandHex() {
+    const v = getComputedStyle(document.documentElement).getPropertyValue('--brand-dark').trim();
+    return v || '#4a3fc0';
+  }
+  function brandTint(hex, a) {
+    const h = hex.replace('#', '');
+    const r = parseInt(h.substring(0, 2), 16), g = parseInt(h.substring(2, 4), 16), b = parseInt(h.substring(4, 6), 16);
+    return `rgba(${r},${g},${b},${a})`;
+  }
+  // Mass shown as a neutral light→dark ramp (heavier = darker), so hue stays
+  // reserved for the methods (Ours green / Baseline red).
+  const loadColor = { Light: '#aab2bd', Medium: '#7c8694', Heavy: '#3a4150' };
 
   function DatasetToggle({ value, onChange }) {
     return (
@@ -50,6 +63,9 @@
   }
 
   function PageViewer() {
+    // sync the UI-chrome accent to the current brand theme on every render
+    theme.accent = brandHex();
+    theme.accentSoft = brandTint(theme.accent, 0.10);
     const [dataset, setDataset] = useState(DATASETS[0]);
     const seqs = SEQUENCES.filter((s) => s.dataset === dataset);
     const [seqId, setSeqId] = useState(seqs[0].id);
@@ -111,6 +127,7 @@
   }
 
   window.mountTeaserViewer = function (el) {
-    ReactDOM.createRoot(el).render(<PageViewer />);
+    const root = el.__root || (el.__root = ReactDOM.createRoot(el));
+    root.render(<PageViewer />);
   };
 })();

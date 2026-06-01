@@ -4,10 +4,15 @@
    ======================================================== */
 
 :root {
+  /* --- method-semantic colors (DO NOT theme): green = Ours/ACG, red = Baseline --- */
   --accent-green: #2ecc71;
   --accent-green-dark: #27ae60;
   --accent-red: #e74c3c;
   --accent-red-dark: #c0392b;
+  /* --- brand accent (indigo; kept distinct from the method green) --- */
+  --brand: #6155d6;
+  --brand-dark: #4a3fc0;
+  --brand-grad: #9b7cf0;
   --ink: #1a1a1a;
   --ink-soft: #4a4a4a;
   --paper: #ffffff;
@@ -30,14 +35,14 @@ body {
 }
 
 .method-name {
-  background: linear-gradient(120deg, var(--accent-green-dark) 0%, #14a8b8 100%);
+  background: linear-gradient(120deg, var(--brand-dark) 0%, var(--brand-grad) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   font-weight: 800;
 }
 
-.accent-green { color: var(--accent-green-dark); font-weight: 600; }
+.accent-brand { color: var(--brand-dark); font-weight: 600; }
 .accent-red   { color: var(--accent-red-dark);   font-weight: 600; }
 
 /* ---------- Hero ---------- */
@@ -52,12 +57,12 @@ body {
 .hero .publication-authors a {
   color: var(--ink);
   text-decoration: none;
-  border-bottom: 1px dotted var(--accent-green);
+  border-bottom: 1px dotted var(--brand);
   transition: color 0.2s, border-color 0.2s;
 }
 .hero .publication-authors a:hover {
-  color: var(--accent-green-dark);
-  border-bottom-color: var(--accent-green-dark);
+  color: var(--brand-dark);
+  border-bottom-color: var(--brand-dark);
 }
 
 .author-block {
@@ -107,9 +112,9 @@ body {
   position: relative;
 }
 .publication-links .button.is-dark:hover {
-  background: var(--accent-green-dark);
+  background: var(--brand-dark);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.25);
+  box-shadow: 0 4px 12px rgba(74, 63, 192, 0.22);
 }
 .coming-soon-tag {
   display: inline-block;
@@ -162,7 +167,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-green-dark);
+  color: var(--brand-dark);
   margin-bottom: 1.25rem;
 }
 .teaser-viewer { min-height: 360px; }
@@ -201,7 +206,7 @@ body {
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent-green-dark) 0%, #14a8b8 100%);
+  background: linear-gradient(90deg, var(--brand-dark) 0%, var(--brand-grad) 100%);
   border-radius: 2px;
 }
 .section-subtitle {
@@ -242,7 +247,7 @@ body {
 
 .equation-block {
   background: var(--paper);
-  border-left: 4px solid var(--accent-green);
+  border-left: 4px solid var(--brand);
   padding: 1.25rem 1.5rem;
   margin: 2rem auto;
   border-radius: 4px;
@@ -251,7 +256,7 @@ body {
 .equation-label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--accent-green-dark);
+  color: var(--brand-dark);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 0.5rem;
@@ -394,7 +399,7 @@ body {
   color: var(--ink-soft);
 }
 .metric-legend .ml-dir {
-  color: var(--accent-green-dark);
+  color: var(--brand-dark);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -418,7 +423,7 @@ pre.bibtex {
   font-family: 'JetBrains Mono', 'Courier New', monospace;
   font-size: 0.85rem;
   overflow-x: auto;
-  border-left: 4px solid var(--accent-green);
+  border-left: 4px solid var(--brand);
 }
 pre.bibtex code {
   background: transparent;
@@ -443,7 +448,7 @@ pre.bibtex code {
   margin-top: 1rem;
 }
 .template-credit a {
-  color: var(--accent-green-dark);
+  color: var(--brand-dark);
   text-decoration: none;
 }
 .template-credit a:hover { text-decoration: underline; }
@@ -465,6 +470,10 @@ pre.bibtex code {
   .cf-row { flex-direction: column !important; align-items: center !important; }
   .cf-col { flex: none !important; width: 100% !important; max-width: 360px; }
   .cf-divider { display: none !important; }
+  /* the reference→judged-pair flow stacks vertically; arrow points down */
+  .cf-ref { flex: none !important; width: 100% !important; max-width: 360px; }
+  .cf-judge { flex: none !important; width: 100% !important; max-width: 360px; }
+  .cf-arrow { flex: none !important; transform: rotate(90deg); margin: 2px 0; }
   /* once the transport controls wrap to two rows, a pill radius looks broken */
   .transport-bar { border-radius: 16px !important; }
 }
