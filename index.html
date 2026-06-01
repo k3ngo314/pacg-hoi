@@ -181,10 +181,9 @@
         <figure class="method-figure">
           <img class="method-img" src="./static/images/denoise_pipeline.png?v=108" alt="Method overview: mass classifier guidance applied to a frozen HOI diffusion model" loading="lazy">
           <figcaption>
-            At each denoising step \(t\), the frozen CHOIS [Li+, ECCV'24] predicts a clean motion \(\hat{\mathbf{x}}_0\) from the noisy state \(\mathbf{x}_t\) and condition \(C = \{c, g, w\}\).
-            Here the condition bundles the three inputs CHOIS is driven by: a <strong>text prompt</strong> \(c\) describing the action,
-            the <strong>object geometry</strong> \(g\) (the interacted object's shape), and sparse <strong>object waypoints</strong> \(w\) that anchor its trajectory.
-            A lightweight mass classifier evaluates \(\hat{\mathbf{x}}_0\) and produces a gradient that steers sampling toward the desired physical state.
+            At each denoising step, the frozen CHOIS [Li+, ECCV'24] predicts a clean motion &mdash; the estimate \(\hat{\mathbf{X}}_0\) &mdash; from the current noisy state \(\mathbf{X}_t\), conditioned on the three inputs CHOIS is driven by: a <strong>text prompt</strong> describing the action,
+            the <strong>object geometry</strong> (the interacted object's shape), and sparse <strong>object waypoints</strong> that anchor its trajectory.
+            A lightweight mass classifier then evaluates that predicted motion and produces a gradient that steers sampling toward the desired physical state.
           </figcaption>
         </figure>
       </div>
@@ -200,8 +199,8 @@
       <div class="column is-four-fifths">
         <figure class="method-figure">
           <img class="method-img" src="./static/images/mass_classifier.png?v=108" alt="Classifier architecture: Transformer encoder over pose and object kinematics features" loading="lazy">
-          <figcaption>Our classifier takes the predicted clean motion \(\hat{\mathbf{x}}_0\) and extracts <strong>human pose features</strong> (SMPL-X joint rotations in 6D format) and <strong>object kinematics</strong> (relative position, velocity, acceleration).
-          After linear projection and concatenation with a <code>[CLS]</code> token, a Transformer encoder models global temporal dynamics, and an MLP predicts \(\log p_\phi(y \mid \hat{\mathbf{x}}_0)\).</figcaption>
+          <figcaption>Our classifier takes the predicted clean motion and extracts <strong>human pose features</strong> (SMPL-X joint rotations in 6D format) and <strong>object kinematics</strong> (relative position, velocity, acceleration).
+          After linear projection and concatenation with a <code>[CLS]</code> token, a Transformer encoder models global temporal dynamics, and an MLP predicts the log-likelihood of the target mass class.</figcaption>
         </figure>
       </div>
     </div>
@@ -211,10 +210,14 @@
         <div class="equation-block">
           <div class="equation-label">Classifier-guided score:</div>
           <div class="equation">
-            \[ \nabla_{\mathbf{x}_t} \log p(\mathbf{x}_t \mid y, C) = \nabla_{\mathbf{x}_t} \log p(\mathbf{x}_t \mid C) + \textcolor{#27ae60}{s \cdot \nabla_{\mathbf{x}_t} \log p_\phi(y \mid \hat{\mathbf{x}}_0)} \]
+            \[ \nabla_{\mathbf{X}_t} \log p(\mathbf{X}_t \mid y, C) = \nabla_{\mathbf{X}_t} \log p(\mathbf{X}_t \mid C) + \textcolor{#27ae60}{s \cdot \nabla_{\mathbf{X}_t} \log p_\phi(y \mid \hat{\mathbf{X}}_0)} \]
           </div>
           <p class="equation-note">
-            The base model remains <strong>frozen</strong>. Mass-awareness is injected purely through the classifier gradient,
+            where \(\mathbf{X}_t\) is the noisy motion at denoising step \(t\),
+            \(C\) bundles the text, geometry, and waypoint conditions above,
+            \(y\) is the target mass class, and \(s\) scales the guidance strength.
+            The base model remains <strong>frozen</strong>: mass-awareness is injected purely through the
+            <span style="color:#27ae60; font-weight:600;">classifier gradient</span> (green term),
             making the method <em>plug-and-play</em> across attributes.
           </p>
         </div>
