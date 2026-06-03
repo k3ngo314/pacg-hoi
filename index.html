@@ -181,7 +181,8 @@
         <figure class="method-figure">
           <img class="method-img" src="./static/images/denoise_pipeline.png?v=109" alt="Method overview: mass classifier guidance applied to a frozen HOI diffusion model" loading="lazy">
           <figcaption>
-            At each denoising step, the frozen CHOIS [Li+, ECCV'24] predicts a clean motion &mdash; the estimate \(\hat{\mathbf{X}}_0\) &mdash; from the current noisy state \(\mathbf{X}_t\), conditioned on the three inputs CHOIS is driven by: a <strong>text prompt</strong> describing the action,
+            We fine-tune a large pre-trained HOI generator (CHOIS [Li+, ECCV'24]) and keep it frozen during guidance.
+            At each denoising step it predicts a clean motion &mdash; the estimate \(\hat{\mathbf{X}}_0\) &mdash; from the current noisy state \(\mathbf{X}_t\), conditioned on the three inputs it is driven by: a <strong>text prompt</strong> describing the action,
             the <strong>object geometry</strong> (the interacted object's shape), and sparse <strong>object waypoints</strong> that anchor its trajectory.
             A lightweight mass classifier then evaluates that predicted motion and produces a gradient that steers sampling toward the desired physical state.
           </figcaption>
